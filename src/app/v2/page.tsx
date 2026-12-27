@@ -1,5 +1,6 @@
 "use client";
 
+import ObesityDates from "@/app/ObesityDates";
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import { CGM_MASTERS, SUPPLY_MASTERS } from "@/lib/master";
@@ -201,7 +202,9 @@ export default function V2Page() {
     });
   };
 
+  const [obesityStart, setObesityStart] = useState("");
   const reset = () => {
+    setObesityStart("");
     setPrescriptionDays("");
     setNextVisitDate("");
     setMeasurementsPerDay("");
@@ -269,6 +272,8 @@ export default function V2Page() {
             </button>
           </div>
         </header>
+
+        <ObesityDates start={obesityStart} onChange={setObesityStart} />
 
         <section className="grid gap-6 lg:grid-cols-[minmax(0,1.2fr)_minmax(340px,0.8fr)]">
           <div className="flex flex-col gap-5">

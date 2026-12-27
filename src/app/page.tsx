@@ -1,5 +1,6 @@
 "use client";
 
+import ObesityDates from "@/app/ObesityDates";
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import {
@@ -256,7 +257,9 @@ export default function Home() {
     window.setTimeout(() => setCopied(false), 1600);
   };
 
+  const [obesityStart, setObesityStart] = useState("");
   const resetInputs = () => {
+    setObesityStart("");
     setPrescriptionDays(0);
     setMeasurementsPerDay(0);
     setCgmId("none");
@@ -300,6 +303,8 @@ export default function Home() {
             </button>
           </div>
         </header>
+
+        <ObesityDates start={obesityStart} onChange={setObesityStart} />
 
         <section className="grid gap-6 lg:grid-cols-[minmax(0,1.15fr)_minmax(360px,0.85fr)]">
           <div className="flex flex-col gap-5">
